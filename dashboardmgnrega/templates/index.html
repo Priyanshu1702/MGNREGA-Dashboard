@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Activity Identification Help Module</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+  body { 
+    background: #f4f4f4;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding-top: 56px; /* space for fixed navbar */
+  }
+
+  .navbar {
+    background: #2a295eff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1050;
+    height: 56px;
+    padding: 0 15px;
+  }
+  .navbar-brand {
+    margin: 0 auto;
+    font-weight: bold;
+    font-size: 20px;
+    color: #fff !important;
+  }
+
+  #resetBtn {
+    border-radius: 12px;
+    font-size: 12px;
+    padding: 4px 12px;
+    background: linear-gradient(90deg, #e48d13ff, #e48d13ff);
+    color: #fff;
+    border: none;
+    font-weight: 500;
+    transition: 0.2s;
+  }
+  #resetBtn:hover { opacity: 0.9; }
+
+  /* Main two-column layout */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  /* Left column */
+  .left-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 10px;
+    margin-bottom: 15px;
+    align-items: stretch;
+  }
+
+  .geo-nature {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+    height: 100%;
+  }
+  .geo-nature .filter-container {
+    height: 100%;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .geo-nature .filter-header {
+    flex: 0 0 auto;
+  }
+  .geo-nature .filter-option {
+    flex: 1 0 auto;
+  }
+
+  .left-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Right column with updated layout */
+  .right-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    grid-template-areas:
+      "master major"
+      "beneficiary major"
+      "activity work"
+      "permissible permissible";
+  }
+  .right-grid .master { grid-area: master; }
+  .right-grid .major { 
+    grid-area: major; 
+    min-height: 300px; /* stretch Major Scheduled Category */
+  }
+  .right-grid .beneficiary { grid-area: beneficiary; }
+  .right-grid .activity { 
+    grid-area: activity; 
+    display: flex;
+    flex-direction: column;
+  }
+  .right-grid .activity .filter-option {
+    flex: 1 0 auto; /* each option stretches */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .right-grid .work { grid-area: work; }
+  .right-grid .permissible { grid-area: permissible; }
+
+  /* Filter box styles */
+  .filter-container {
+    border-radius: 8px;
+    overflow-y: auto;
+    position: relative;
+    max-height: 250px;
+    border: 1px solid #b0b0b0;
+    background: #e0e0e0;
+
+    -ms-overflow-style: none;  
+    scrollbar-width: none;     
+  }
+  .filter-container::-webkit-scrollbar { display: none; }
+
+  .filter-container.stretch {
+    height: 100%;
+    max-height: none;
+  }
+
+  .right-column .filter-container {
+    border: 1px solid #4caf50;
+    background: #e8f5e9;
+  }
+
+  /* Equalize Water + Slope boxes */
+  .equal-box {
+    height: 220px;
+    max-height: 220px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .scrollable {
+    overflow-y: auto;
+    -ms-overflow-style: none;  
+    scrollbar-width: none;     
+  }
+  .scrollable::-webkit-scrollbar { display: none; }
+
+  /* Headers */
+  .filter-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    font-size: 13px;
+    height: 28px;
+    line-height: 28px;
+    border-radius: 6px 6px 0 0;
+  }
+  .left-column .filter-header { background: #757575; }
+  .right-column .filter-header { background: #388e3c; }
+
+  /* Options */
+  .filter-option {
+    display: block;
+    margin: 2px 0;
+    padding: 4px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    text-align: center;
+    border: 1px solid #bbb;
+    background: #fff;
+  }
+  .left-column .filter-option { color: #212121; }
+  .right-column .filter-option { color: #1b5e20; }
+  .filter-option:hover { background-color: rgba(0,0,0,0.05); text-decoration: underline; }
+  .filter-option.active {
+    background-color: rgba(0,0,0,0.15);
+    font-weight: bold;
+    text-decoration: underline;
+  }
+
+  /* Help block */
+  .help-block {
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #2a295eff;
+    box-shadow: 0 2px 6px #2a295eff;
+    padding: 10px;
+    height: 100%;
+  }
+  .help-block-header {
+    background: #2a295eff;
+    color: white;
+    font-weight: 600;
+    padding: 6px 10px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .help-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .help-label { font-weight: bold; color: #004085; }
+  .help-value {
+    background: #f9fdfc;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 4px 6px;
+  }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <button type="button" id="resetBtn" class="btn btn-sm">Reset Filters</button>
+  <a class="navbar-brand" href="#">Activity Identification Help Module</a>
+  <a class="navbar-brand" href="#">Understand Your Permissible Work</a>
+</nav>
+
+<div class="container my-4">
+  <form id="filterForm" method="GET" action="/">
+    <div class="main-grid">
+      <!-- Left column -->
+      <div class="left-column">
+        <div class="left-top">
+          <!-- Location -->
+          <div class="filter-container stretch" data-key="location_specific">
+            <div class="filter-header">Location Specific</div>
+            {% for item in dropdowns.thematics %}
+            <div class="filter-option {% if item.id|string in request.args.getlist('location_specific') %}active{% endif %}" data-value="{{ item.id }}">{{ item.name }}</div>
+            {% endfor %}
+          </div>
+
+          <!-- Geo + Nature -->
+          <div class="geo-nature">
+            <div class="filter-container" data-key="geo_assets">
+              <div class="filter-header">Geo Asset</div>
+              {% for item in dropdowns.geo_assets %}
+              <div class="filter-option {% if item.id|string in request.args.getlist('geo_assets') %}active{% endif %}" data-value="{{ item.id }}">{{ item.name }}</div>
+              {% endfor %}
+            </div>
+            <div class="filter-container" data-key="nature_of_work">
+              <div class="filter-header">Nature of Work</div>
+              {% for item in dropdowns.nature_of_work %}
+              <div class="filter-option {% if item.id|string in request.args.getlist('nature_of_work') %}active{% endif %}" data-value="{{ item.id }}">{{ item.name }}</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Help block -->
+          <div class="help-block">
+            <div class="help-block-header">Help for Identification of Activity</div>
+            {% if activities %}
+            <div class="help-grid">
+              <div class="help-label">Nature of Work</div>
+              <div class="help-value">{{ activities[0].nature_of_work_rel.name if activities[0].nature_of_work_rel else 'N/A' }}</div>
+              <div class="help-label">Master Category</div>
+              <div class="help-value">{{ activities[0].master_category_rel.name if activities[0].master_category_rel else 'N/A' }}</div>
+              <div class="help-label">Major Scheduled</div>
+              <div class="help-value">{{ activities[0].majorcategory.name if activities[0].majorcategory else 'N/A' }}</div>
+              <div class="help-label">Beneficiary Type</div>
+              <div class="help-value">{{ activities[0].beneficiary.name if activities[0].beneficiary else 'N/A' }}</div>
+              <div class="help-label">Activity Type</div>
+              <div class="help-value">{{ activities[0].activitytype.name if activities[0].activitytype else 'N/A' }}</div>
+              <div class="help-label">Work Type</div>
+              <div class="help-value">{{ activities[0].worktype.name if activities[0].worktype else 'N/A' }}</div>
+              <div class="help-label">Permissible Works</div>
+              <div class="help-value">{{ activities[0].permissible.name if activities[0].permissible else 'N/A' }}</div>
+            </div>
+            {% else %}
+            <p style="font-size: 12px; text-align:center;">Select filters to view activity details.</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Water + Slope -->
+        <div class="left-bottom mt-2">
+          <div class="filter-container equal-box scrollable" data-key="water_thematics">
+            <div class="filter-header">Water Specification</div>
+            {% for item in dropdowns.water_thematics %}
+            <div class="filter-option {% if item.id|string in request.args.getlist('water_thematics') %}active{% endif %}" data-value="{{ item.id }}">{{ item.name }}</div>
+            {% endfor %}
+          </div>
+          <div class="filter-container equal-box scrollable" data-key="slopes">
+            <div class="filter-header">Slope</div>
+            {% for item in dropdowns.slopes %}
+            <div class="filter-option {% if item.id|string in request.args.getlist('slopes') %}active{% endif %}" data-value="{{ item.id }}">{{ item.name }}</div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="right-column">
+        <div class="right-grid">
+          <div class="filter-container master" data-key="master_categories">
+            <div class="filter-header">Master Category</div>
+            {% for item in dropdowns.master_categories %}
+            <div class="filter-option {% if item.id|string in request.args.getlist('master_categories') %}active{% endif %}" data-value="{{ item.id }}">{{ item.name }}</div>
+            {% endfor %}
+          </div>
+          <div class="filter-container major" data-key="major_categories">
+            <div class="filter-header">Major Scheduled Category</div>
+            {% for item in dropdowns.major_categories %}
+            <div class="filter-option {% if item.id|string in request.args.getlist('major_categories') %}active{% endif %}" data-value="{{ item.id }}">{{ item.name }}</div>
+            {% endfor %}
+          </div>
+          <div class="filter-container beneficiary" data-key="beneficiary_types">
+            <div class="filter-header">Beneficiary Type</div>
+            {% for item in dropdowns.beneficiary_types %}
+            <div class="filter-option {% if item.id|string in request.args.getlist('beneficiary_types') %}active{% endif %}" data-value="{{ item.id }}">{{ item.name }}</div>
+            {% endfor %}
+          </div>
+          <div class="filter-container activity" data-key="activity_types">
+            <div class="filter-header">Activity Type</div>
+            {% for item in dropdowns.activity_types %}
+            <div class="filter-option {% if item.id|string in request.args.getlist('activity_types') %}active{% endif %}" data-value="{{ item.id }}">{{ item.name }}</div>
+            {% endfor %}
+          </div>
+          <div class="filter-container work" data-key="work_types">
+            <div class="filter-header">Work Type</div>
+            {% for item in dropdowns.work_types %}
+            <div class="filter-option {% if item.id|string in request.args.getlist('work_types') %}active{% endif %}" data-value="{{ item.id }}">{{ item.name }}</div>
+            {% endfor %}
+          </div>
+          <div class="filter-container permissible" data-key="permissible_works">
+            <div class="filter-header">Permissible Works</div>
+            {% for item in dropdowns.permissible_works %}
+            <div class="filter-option {% if item.id|string in request.args.getlist('permissible_works') %}active{% endif %}" data-value="{{ item.id }}">{{ item.name }}</div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(".filter-option").on("click", function () {
+    $(this).toggleClass("active");
+    $("#filterForm input[type=hidden]").remove();
+    $(".filter-container").each(function () {
+      const key = $(this).data("key");
+      $(this).find(".filter-option.active").each(function () {
+        const val = $(this).data("value");
+        $("#filterForm").append(`<input type="hidden" name="${key}" value="${val}">`);
+      });
+    });
+    $("#filterForm").submit();
+  });
+  $("#resetBtn").on("click", function () {
+    window.location.href = "/";
+  });
+</script>
+</body>
+</html>

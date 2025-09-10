@@ -1,0 +1,58 @@
+id,name,msc_name,short_name,fk_major_sch_cat_id
+1,Plantation,Afforestation,Plantation,1
+2,plantation,Afforestation,plantation,1
+3,Canals,Irrigation,Canals,2
+4,Bunds,Land Development,Bunds,3
+5,Bunds,Land development,Bunds,4
+6,Land related works,Land Development,Land relat,3
+7,Renovation of traditional water bodies,Traditional water bodies,Renovation,5
+8,Check Dams,Water Conservation,Check Dams,6
+9,Percolation tanks,Water Conservation,Percolatio,6
+10,Ponds,Water Conservation,Ponds,6
+11,Rain Water Harvesting Structure,Water Conservation,Rain Water,6
+12,Recharge structure,Water Conservation,Recharge s,6
+13,Trenches,Water Conservation,Trenches,6
+14,Bench Terrace,Watershed management,Bench Terr,7
+15,Bunds,Watershed management,Bunds,7
+16,Check Dams,Watershed management,Check Dams,7
+17,Trenches,Watershed management,Trenches,7
+18,Biogas Plant,Construction of Biogas plant,Biogas Pla,8
+19,Construction of PMAY /State House,Construction of house,Constructi,9
+20,Bunds,Development of fallow/waste lands,Bunds,10
+21,Land related works,Development of fallow/waste lands,Land relat,10
+22,Plantation,Improving liveihoods through,Plantation,11
+23,Trenches,Improving liveihoods through,Trenches,11
+24,Irrigation Well,Improving productivity of land,Irrigation,12
+25,Ponds,Improving productivity of land,Ponds,12
+26,Fish drying yard,Promotion of fisheries,Fish dryin,13
+27,Ponds,Promotion of fisheries,Ponds,13
+28,Azola Cultivation,Promotion of livestock,Azola Cult,14
+29,Livestock shelter,Promotion of livestock,Livestock ,14
+30,Work shed/building for SHG,Common workshed for SHG,Work shed/,15
+31,Food grain Storage structure,Pucca Storage facilities for Agricultural produce,Food grain,16
+32,Infrastructure for Liquid Biomanure,Rural Sanitation,Infrastruc,17
+32,Infrastructure for Liquid Biomanure,Rural Sanitation,Infrastruc,24
+33,Anganwadi Center Building,Construction of Building,Anganwadi ,18
+34,Crematorium,Construction of Building,Crematoriu,18
+35,Cyclone Shelter,Construction of Building,Cyclone Sh,18
+36,Gram Panchayat Building,Construction of Building,Gram Panch,18
+37,Kitchen Shed,Construction of Building,Kitchen Sh,18
+38,Village/Rural Haat,Construction of Building,Village/Ru,18
+39,work shed/building for SHG,Construction of Building,work shed/,18
+40,Food grain Storage structure,Construction of Food grain Storage structure,Food grain,19
+41,Drain/ Drainage,Disaster preparedness/ Restoration,Drain/ Dra,20
+42,Embankment,Disaster preparedness/ Restoration,Embankment,20
+43,Flood/ Diversion Channels,Disaster preparedness/ Restoration,Flood/ Div,20
+44,Storm water drains,Disaster preparedness/ Restoration,Storm wate,20
+45,storm water drains,Disaster preparedness/ Restoration,storm wate,20
+46,Border Roads,Maintenance,Border Roa,21
+47,Building material,Production of building material,Building m,22
+48,Roads,Rural Connectivity,Roads,23
+49,Soak Pit,Rural Sanitation,Soak Pit,17
+49,Soak Pit,Rural Sanitation,Soak Pit,24
+50,Solid Liquid Waste Management,Rural Sanitation,Solid Liqu,17
+50,Solid Liquid Waste Management,Rural Sanitation,Solid Liqu,24
+51,Toilets,Rural Sanitation,Toilets,17
+51,Toilets,Rural Sanitation,Toilets,24
+52,Govt. School Compound wall,School play field & Compound wall,Govt. Scho,25
+53,Play Field,School play field & Compound wall,Play Field,25

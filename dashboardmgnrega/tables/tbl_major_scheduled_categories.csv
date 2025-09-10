@@ -1,0 +1,26 @@
+id,name,master_name,short_name,fk_master_cat_id
+1,Afforestation,A,Afforestat,1
+2,Irrigation,A,Irrigation,1
+3,Land Development,A,Land Devel,1
+4,Land development,A,Land devel,1
+5,Traditional water bodies,A,Traditiona,1
+6,Water Conservation,A,Water Cons,1
+7,Watershed management,A,Watershed ,1
+8,Construction of Biogas plant,B,Constructi,2
+9,Construction of house,B,Constructi,2
+10,Development of fallow/waste lands,B,Developmen,2
+11,Improving liveihoods through,B,Improving ,2
+12,Improving productivity of land,B,Improving ,2
+13,Promotion of fisheries,B,Promotion ,2
+14,Promotion of livestock,B,Promotion ,2
+15,Common workshed for SHG,C,Common wor,3
+16,Pucca Storage facilities for Agricultural produce,C,Pucca Stor,3
+17,Rural Sanitation,C,Rural Sani,3
+18,Construction of Building,D,Constructi,4
+19,Construction of Food grain Storage structure,D,Constructi,4
+20,Disaster preparedness/ Restoration,D,Disaster p,4
+21,Maintenance,D,Maintenanc,4
+22,Production of building material,D,Production,4
+23,Rural Connectivity,D,Rural Conn,4
+24,Rural Sanitation,D,Rural Sani,4
+25,School play field & Compound wall,D,School pla,4

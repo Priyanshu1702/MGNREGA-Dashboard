@@ -1,0 +1,4 @@
+id,name,short_name,fk_tbl_slope_categories
+1,Upper Ridge,Upper Ridg,1
+2,Lower Ridge,Lower Ridg,2
+3,Middle Ridge,Middle Rid,3
